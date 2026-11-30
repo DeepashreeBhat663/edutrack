@@ -136,6 +136,7 @@ def build_prompt(results: dict) -> str:
     return rules + schema + "\n\nDATA:\n" + data_text
 
 
+
 def call_llm(prompt: str) -> str:
     """Send the prompt to Google Gemini and return the reply text.
 
@@ -152,15 +153,42 @@ def call_llm(prompt: str) -> str:
     # Imported here so the rest of the file still works if the library is not installed yet.
     from google import genai
 
+    # Enforce the exact JSON structure so Gemini cannot rename required keys.
+    summary_schema = {
+        "type": "object",
+        "properties": {
+            "overall_summary": {"type": "string"},
+            "key_findings": {"type": "array", "items": {"type": "string"}},
+            "students_needing_support": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "student_id": {"type": "string"},
+                        "reason": {"type": "string"},
+                        "suggested_support": {"type": "string"},
+                    },
+                    "required": ["student_id", "reason", "suggested_support"],
+                },
+            },
+            "recommendations": {"type": "array", "items": {"type": "string"}},
+            "caveats": {"type": "array", "items": {"type": "string"}},
+        },
+        "required": REQUIRED_KEYS,
+    }
+
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
         model=MODEL_NAME,
         contents=prompt,
-        config={"response_mime_type": "application/json"},   # ask Gemini to reply with JSON
+        config={
+            "response_mime_type": "application/json",
+            "response_schema": summary_schema,
+        },
     )
     if not response.text:
         raise RuntimeError("The AI returned an empty reply.")
-    return response.text
+    return response.text  
 
 
 def parse_llm_json(text: str) -> dict:
