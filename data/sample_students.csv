@@ -1,0 +1,11 @@
+student_id,student_name,subject,assessment_no,marks,max_marks,attendance_pct
+S001,Asha R,Maths,1,72,100,88
+S001,Asha R,Maths,2,65,100,85
+S001,Asha R,Maths,3,80,100,90
+S001,Asha R,Physics,1,70,100,88
+S001,Asha R,Physics,2,74,100,87
+S002,Ravi K,Maths,1,45,100,62
+S002,Ravi K,Maths,2,38,100,60
+S002,Ravi K,Maths,3,30,100,64
+S002,Ravi K,Physics,1,40,100,63
+S002,Ravi K,Physics,2,35,100,61
