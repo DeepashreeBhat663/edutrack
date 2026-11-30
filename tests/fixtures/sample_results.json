@@ -3,11 +3,39 @@
   "n_subjects": 2,
   "n_assessments": 3,
   "subject_stats": {
-    "Maths": {"mean": 68.5, "variance": 90.3, "std": 9.5, "n": 6},
-    "Physics": {"mean": 55.0, "variance": 120.0, "std": 10.95, "n": 6}
+    "Maths": {
+      "mean": 68.5,
+      "variance": 90.3,
+      "std": 9.5,
+      "n": 6
+    },
+    "Physics": {
+      "mean": 55.0,
+      "variance": 120.0,
+      "std": 10.95,
+      "n": 6
+    }
   },
-  "correlation": {"overall": 0.71, "by_subject": {"Maths": 0.8, "Physics": 0.6}},
-  "class_trend": {"assessment_no": [1, 2, 3], "mean_percentage": [60.0, 62.5, 64.0], "slope": 2.0},
+  "correlation": {
+    "overall": 0.71,
+    "by_subject": {
+      "Maths": 0.8,
+      "Physics": 0.6
+    }
+  },
+  "class_trend": {
+    "assessment_no": [
+      1,
+      2,
+      3
+    ],
+    "mean_percentage": [
+      60.0,
+      62.5,
+      64.0
+    ],
+    "slope": 2.0
+  },
   "student_summary": [
     {
       "student_id": "S001",
@@ -25,8 +53,16 @@
       "avg_attendance": 62.0,
       "trend_slope": -4.0,
       "needs_support": true,
-      "reasons": ["Average below 40%", "Attendance below 75%", "Marks trending downward"]
+      "reasons": [
+        "Average below 40%",
+        "Attendance below 75%",
+        "Marks trending downward"
+      ]
     }
   ],
-  "thresholds": {"low_marks_pct": 40, "low_attendance_pct": 75, "negative_slope": -2.0}
+  "thresholds": {
+    "low_marks_pct": 40,
+    "low_attendance_pct": 75,
+    "negative_slope": -2.0
+  }
 }
